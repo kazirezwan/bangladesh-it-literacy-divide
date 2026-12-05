@@ -2,7 +2,7 @@ name: discover-sources
 on:
   workflow_dispatch:
   push:
-    paths: ["tools/discover.py", ".github/workflows/discover.yml"]
+    paths: ["tools/**", ".github/workflows/discover.yml"]
 jobs:
   discover:
     runs-on: ubuntu-latest
@@ -11,4 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: python tools/discover.py
+      - run: pip install certifi
+      - run: tools/fix_chain.sh bbs.gov.bd ca-bundle.pem
+      - run: CA_BUNDLE=ca-bundle.pem python tools/discover.py
+      - run: curl -sS --cacert ca-bundle.pem -o /dev/null -w "%{http_code} %{size_download}\n" https://bbs.gov.bd/ || true

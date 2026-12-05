@@ -1,6 +1,7 @@
 """One-off helper: list document links on the BBS ICT statistics pages (run in GitHub Actions)."""
 import re, sys, urllib.request, ssl
-ctx = ssl.create_default_context()
+import os
+ctx = ssl.create_default_context(cafile=os.environ.get("CA_BUNDLE"))
 UA = {"User-Agent": "Mozilla/5.0 (research data download)"}
 PAGES = [
     "https://bbs.gov.bd/pages/static-pages/6922e012933eb65569e25543",

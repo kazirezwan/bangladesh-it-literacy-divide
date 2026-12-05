@@ -1,0 +1,29 @@
+name: ocr-report
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/ocr.yml"]
+permissions:
+  contents: write
+jobs:
+  ocr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr parallel
+      - name: Download pinned report and verify checksum
+        run: |
+          curl -fSL --retry 3 --max-time 600 -o report.pdf "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs/2026/6/d3fd947e-bfbe-4d23-9a46-6436bc50f126.pdf"
+          echo "478d66b66cc37c0cc81fe404f9a6636124819d8fb211ec8c8fb449a360783446  report.pdf" | sha256sum -c -
+      - name: OCR every page (tesseract, 200 dpi)
+        run: |
+          mkdir -p out/text out/thumbs
+          seq 1 324 | parallel -j 4 'pdftoppm -r 200 -gray -png -f {} -l {} -singlefile report.pdf p{} && tesseract p{}.png out/text/page-$(printf %03d {}) --psm 6 -l eng quiet && pdftoppm -r 40 -png -f {} -l {} -singlefile report.pdf out/thumbs/page-$(printf %03d {}) && rm p{}.png'
+          ls out/text | wc -l
+      - name: Commit OCR text to the ocr-cache branch
+        run: |
+          cd out
+          git init -q -b ocr-cache
+          git config user.name "pipeline-bot"; git config user.email "pipeline-bot@users.noreply.github.com"
+          git add -A && git commit -qm "OCR of BBS ICT Access and Use Survey 2024-25 annual report (sha256 478d66b6...)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ocr-cache

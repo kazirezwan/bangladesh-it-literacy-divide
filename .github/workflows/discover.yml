@@ -6,12 +6,19 @@ on:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: pip install certifi cryptography
-      - run: python tools/fix_chain.py bbs.gov.bd ca-bundle.pem
-      - run: CA_BUNDLE=ca-bundle.pem python tools/discover.py
-      - run: curl -sS --cacert ca-bundle.pem -o /dev/null -w "%{http_code} %{size_download}\n" https://bbs.gov.bd/ || true
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Download BBS ICT Access and Use Survey 2024-25 annual report
+        run: |
+          set -x
+          URL=https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs/2026/6/d3fd947e-bfbe-4d23-9a46-6436bc50f126.pdf
+          curl -fSL --retry 3 --max-time 300 -o report.pdf "$URL"
+          ls -l report.pdf; sha256sum report.pdf; pdfinfo report.pdf
+          pdftotext -layout report.pdf report.txt
+          wc -l report.txt
+          echo "----- FIRST 400 LINES -----"; head -400 report.txt
+          echo "----- DISTRICT HITS -----"; grep -n -i "district\|zila" report.txt | head -150
+      - uses: actions/upload-artifact@v4
+        with: {name: bbs-ict-2024-25, path: "report.*", retention-days: 7}

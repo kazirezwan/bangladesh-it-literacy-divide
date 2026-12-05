@@ -1,0 +1,65 @@
+district,population_2022,poverty_quintile_2022,poverty_hcr_2022,poverty_se_2022,poverty_hcr_2010
+Barguna,992721,Moderate (Q3),19.8,2.9,24.4
+Barishal,2496625,High (Q4),25.7,1.7,56.1
+Bhola,1904358,High (Q4),27.0,2.0,35.3
+Jhalokati,647167,Very High (Q5),33.5,2.6,42.2
+Patuakhali,1687450,Moderate (Q3),20.8,1.4,36.0
+Pirojpur,1171839,Very High (Q5),37.9,2.6,47.1
+Bandarban,450692,High (Q4),25.0,5.9,39.0
+Brahmanbaria,3227902,Moderate (Q3),20.2,2.7,32.1
+Chandpur,2580728,High (Q4),24.6,3.5,48.9
+Chattogram,8813087,Low (Q2),12.0,1.3,18.2
+Cumilla,6017180,Low (Q2),13.4,2.0,37.4
+Cox's Bazar,2740161,High (Q4),27.8,5.0,31.6
+Feni,1589784,Low (Q2),10.5,3.2,20.0
+Khagrachhari,690804,Moderate (Q3),15.9,4.5,27.5
+Lakshmipur,1894560,Moderate (Q3),15.6,3.2,32.6
+Noakhali,3541700,Very Low (Q1),6.1,1.9,9.8
+Rangamati,616090,Low (Q2),14.3,5.6,20.6
+Dhaka,13514349,Very Low (Q1),8.6,0.7,21.5
+Faridpur,2103804,High (Q4),27.0,2.2,55.2
+Gazipur,4983154,Moderate (Q3),20.7,1.8,28.1
+Gopalganj,1251723,High (Q4),25.7,3.2,66.6
+Kishoreganj,3201295,Very High (Q5),35.3,2.7,43.2
+Madaripur,1259062,Very High (Q5),54.4,4.6,52.9
+Manikganj,1526711,High (Q4),22.2,2.7,39.2
+Munshiganj,1563778,Low (Q2),11.3,2.2,50.1
+Narayanganj,3740835,Low (Q2),13.7,1.4,40.0
+Narsingdi,2499690,Very High (Q5),43.7,3.5,38.5
+Rajbari,1169673,High (Q4),27.8,3.9,66.6
+Shariatpur,1271446,High (Q4),27.1,3.7,72.9
+Tangail,3956331,Low (Q2),13.3,2.0,43.8
+Bagerhat,1582590,Low (Q2),13.7,1.8,51.7
+Chuadanga,1219036,Moderate (Q3),20.9,2.7,28.4
+Jashore,3004239,Moderate (Q3),20.0,1.5,41.0
+Jhenaidah,1969715,High (Q4),21.2,2.0,23.6
+Khulna,2535569,Low (Q2),10.2,1.5,44.8
+Kushtia,2119248,Moderate (Q3),18.0,1.7,4.8
+Magura,1017133,High (Q4),22.8,3.2,48.1
+Meherpur,699477,Low (Q2),9.8,1.7,14.6
+Narail,774876,Low (Q2),14.9,2.9,24.5
+Satkhira,2169317,Moderate (Q3),17.3,1.8,46.4
+Jamalpur,2475535,Moderate (Q3),18.8,1.5,66.1
+Mymensingh,5737380,Moderate (Q3),20.4,1.0,70.9
+Netrakona,2281021,Very High (Q5),33.9,3.0,59.7
+Sherpur,1482436,Moderate (Q3),19.9,1.9,69.9
+Bogura,3651917,Low (Q2),12.0,1.5,30.9
+Joypurhat,938110,Moderate (Q3),15.1,2.6,34.8
+Naogaon,2731917,Moderate (Q3),16.2,2.1,22.2
+Natore,1828058,High (Q4),24.4,4.0,45.2
+Chapainawabganj,1816475,Very High (Q5),34.7,3.7,28.2
+Pabna,2852250,Low (Q2),12.1,1.9,39.1
+Rajshahi,2816532,Moderate (Q3),15.5,1.6,35.0
+Sirajganj,3289850,Low (Q2),10.9,1.1,52.7
+Dinajpur,3236651,High (Q4),25.7,2.4,37.3
+Gaibandha,2529359,High (Q4),24.6,2.0,45.3
+Kurigram,2305840,Very High (Q5),31.3,2.7,60.5
+Lalmonirhat,1413455,Moderate (Q3),20.0,2.7,36.4
+Nilphamari,2064574,High (Q4),22.2,2.0,36.0
+Panchagarh,1160775,Very High (Q5),33.2,4.2,29.7
+Rangpur,3082438,High (Q4),21.8,2.1,46.7
+Thakurgaon,1505539,High (Q4),23.3,2.6,25.6
+Habiganj,2321098,Low (Q2),10.9,0.9,34.6
+Moulvibazar,2088869,Moderate (Q3),20.4,1.4,36.8
+Sunamganj,2675216,High (Q4),27.2,1.7,42.2
+Sylhet,3751330,Moderate (Q3),16.0,1.0,30.6

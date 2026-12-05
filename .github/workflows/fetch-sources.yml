@@ -1,0 +1,30 @@
+name: fetch-sources
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/fetch-sources.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Download
+        run: |
+          mkdir -p out
+          set +e
+          curl -fSL --retry 3 --max-time 300 -o pov2022.pdf "https://docs.wfp.org/api/documents/WFP-0000164137/download"; echo "pov rc=$?"
+          curl -fSL --retry 2 --max-time 300 -o census_v1.pdf "https://file-dhaka.portal.gov.bd/uploads/b9cd8ba6-d513-4bdc-87ed-4a109beab642//656/933/fbd/656933fbd5f1e714202429.pdf"; echo "census-dhaka rc=$?"
+          curl -fSL --retry 2 --max-time 300 -o census_v1b.pdf "https://file-khulna.portal.gov.bd/uploads/9445a99d-43fb-41cc-a28d-e2453697db8b//659/50b/1dc/65950b1dca846629329934.pdf"; echo "census-khulna rc=$?"
+          ls -l *.pdf
+          for f in *.pdf; do sha256sum $f | tee -a out/SHA256SUMS; pdfinfo $f | grep -E "Title|Pages" ; pdftotext -layout $f out/${f%.pdf}.txt; wc -l out/${f%.pdf}.txt; done
+          true
+      - name: Commit extracted text to the sources branch
+        run: |
+          cd out
+          git init -q -b sources
+          git config user.name "pipeline-bot"; git config user.email "pipeline-bot@users.noreply.github.com"
+          git add -A && git commit -qm "Text extracts of official source PDFs"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" sources
